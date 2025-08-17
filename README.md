@@ -40,5 +40,5 @@ It is a **console application** where Admin can manage Students, Teachers, and C
 
 ---
 
-## 📂 Project Structure
+
 
