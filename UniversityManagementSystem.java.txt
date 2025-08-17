@@ -1,0 +1,214 @@
+package secure.management;   //
+
+import java.util.*;
+
+class Student {
+    int rollNo;
+    String name;
+    String course;
+    int marks = -1; // default (not assigned)
+
+    Student(int rollNo, String name, String course) {
+        this.rollNo = rollNo;
+        this.name = name;
+        this.course = course;
+    }
+
+    @Override
+    public String toString() {
+        String result = (marks == -1) ? "Not Assigned" : marks + "/100";
+        return "Roll No: " + rollNo + " | Name: " + name + " | Course: " + course + " | Marks: " + result;
+    }
+}
+
+class Teacher {
+    int id;
+    String name;
+    String subject;
+
+    Teacher(int id, String name, String subject) {
+        this.id = id;
+        this.name = name;
+        this.subject = subject;
+    }
+
+    @Override
+    public String toString() {
+        return "ID: " + id + " | Name: " + name + " | Subject: " + subject;
+    }
+}
+
+class Course {
+    String code;
+    String title;
+    int credits;
+
+    Course(String code, String title, int credits) {
+        this.code = code;
+        this.title = title;
+        this.credits = credits;
+    }
+
+    @Override
+    public String toString() {
+        return "Code: " + code + " | Title: " + title + " | Credits: " + credits;
+    }
+}
+
+public class UniversityManagementSystem {
+    static Scanner sc = new Scanner(System.in);
+    static ArrayList<Student> students = new ArrayList<>();
+    static ArrayList<Teacher> teachers = new ArrayList<>();
+    static ArrayList<Course> courses = new ArrayList<>();
+
+    // ----- MAIN -----
+    public static void main(String[] args) {
+        if (!loginSystem()) {
+            System.out.println("❌ Access Denied. Exiting...");
+            return;
+        }
+
+        while (true) {
+            System.out.println("\n===== University Management System =====");
+            System.out.println("1. Add Student");
+            System.out.println("2. View Students");
+            System.out.println("3. Search Student by Roll No");
+            System.out.println("4. Delete Student");
+            System.out.println("5. Add Teacher");
+            System.out.println("6. View Teachers");
+            System.out.println("7. Add Course");
+            System.out.println("8. View Courses");
+            System.out.println("9. Assign Marks to Student");
+            System.out.println("10. Exit");
+            System.out.print("Enter choice: ");
+
+            int choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+                case 1 -> addStudent();
+                case 2 -> viewStudents();
+                case 3 -> searchStudent();
+                case 4 -> deleteStudent();
+                case 5 -> addTeacher();
+                case 6 -> viewTeachers();
+                case 7 -> addCourse();
+                case 8 -> viewCourses();
+                case 9 -> assignMarks();
+                case 10 -> {
+                    System.out.println("✅ Thank you for using UMS!");
+                    return;
+                }
+                default -> System.out.println("⚠ Invalid choice!");
+            }
+        }
+    }
+
+    // ----- LOGIN SYSTEM -----
+    static boolean loginSystem() {
+        String username = "admin";
+        String password = "12345";
+        System.out.println("===== University Management Login =====");
+        System.out.print("Enter Username: ");
+        String u = sc.nextLine();
+        System.out.print("Enter Password: ");
+        String p = sc.nextLine();
+
+        if (u.equals(username) && p.equals(password)) {
+            System.out.println("✅ Login Successful! Welcome Admin.");
+            return true;
+        }
+        return false;
+    }
+
+    // ----- STUDENT -----
+    static void addStudent() {
+        System.out.print("Enter Roll No: ");
+        int roll = sc.nextInt();
+        sc.nextLine();
+        System.out.print("Enter Name: ");
+        String name = sc.nextLine();
+        System.out.print("Enter Course: ");
+        String course = sc.nextLine();
+        students.add(new Student(roll, name, course));
+        System.out.println("✅ Student added successfully!");
+    }
+
+    static void viewStudents() {
+        if (students.isEmpty()) System.out.println("⚠ No students available!");
+        else students.forEach(System.out::println);
+    }
+
+    static void searchStudent() {
+        System.out.print("Enter Roll No to search: ");
+        int roll = sc.nextInt();
+        boolean found = false;
+        for (Student s : students) {
+            if (s.rollNo == roll) {
+                System.out.println("🔎 Found: " + s);
+                found = true;
+                break;
+            }
+        }
+        if (!found) System.out.println("❌ Student not found!");
+    }
+
+    static void deleteStudent() {
+        System.out.print("Enter Roll No to delete: ");
+        int roll = sc.nextInt();
+        students.removeIf(s -> s.rollNo == roll);
+        System.out.println("❌ Student deleted (if existed).");
+    }
+
+    static void assignMarks() {
+        System.out.print("Enter Roll No of student: ");
+        int roll = sc.nextInt();
+        System.out.print("Enter Marks (0–100): ");
+        int marks = sc.nextInt();
+
+        for (Student s : students) {
+            if (s.rollNo == roll) {
+                s.marks = marks;
+                System.out.println("✅ Marks assigned successfully!");
+                return;
+            }
+        }
+        System.out.println("❌ Student not found!");
+    }
+
+    // ----- TEACHER -----
+    static void addTeacher() {
+        System.out.print("Enter ID: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+        System.out.print("Enter Name: ");
+        String name = sc.nextLine();
+        System.out.print("Enter Subject: ");
+        String subject = sc.nextLine();
+        teachers.add(new Teacher(id, name, subject));
+        System.out.println("✅ Teacher added successfully!");
+    }
+
+    static void viewTeachers() {
+        if (teachers.isEmpty()) System.out.println("⚠ No teachers available!");
+        else teachers.forEach(System.out::println);
+    }
+
+    // ----- COURSE -----
+    static void addCourse() {
+        System.out.print("Enter Course Code: ");
+        String code = sc.nextLine();
+        System.out.print("Enter Title: ");
+        String title = sc.nextLine();
+        System.out.print("Enter Credits: ");
+        int credits = sc.nextInt();
+        sc.nextLine();
+        courses.add(new Course(code, title, credits));
+        System.out.println("✅ Course added successfully!");
+    }
+
+    static void viewCourses() {
+        if (courses.isEmpty()) System.out.println("⚠ No courses available!");
+        else courses.forEach(System.out::println);
+    }
+}
